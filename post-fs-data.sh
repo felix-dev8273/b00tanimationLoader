@@ -3,8 +3,9 @@
 MODDIR=${0%/*}
 [ -f "$MODDIR/config.sh" ] && . "$MODDIR/config.sh"
 
-[ -z "$TARGET_FILE" ] && exit 0
-USER_DIR=""
+[ -z "$REL_TARGET" ] && exit 0
+TARGET_FILE="$MODDIR$REL_TARGET"
+
 for storage in "/data/media/0" "/sdcard" "/storage/emulated/0"; do
     if [ -d "$storage/b00tanimationLoader" ]; then
         USER_DIR="$storage/b00tanimationLoader"
