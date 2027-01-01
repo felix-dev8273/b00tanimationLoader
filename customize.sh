@@ -35,20 +35,20 @@ if [ -n "$FOUND_SYS_PATH" ]; then
     ui_print "- System target found: $FOUND_SYS_PATH"
     case "$FOUND_SYS_PATH" in
         /system/*)
-            TARGET_FILE="$MODPATH$FOUND_SYS_PATH"
+            REL_TARGET="$FOUND_SYS_PATH"
             ;;
         *)
-            TARGET_FILE="$MODPATH/system$FOUND_SYS_PATH"
+            REL_TARGET="/system$FOUND_SYS_PATH"
             ;;
     esac
 else
     ui_print "! Original bootanimation.zip not found."
     ui_print "- Falling back to: /system/product/media/bootanimation.zip"
-    TARGET_FILE="$MODPATH/system/product/media/bootanimation.zip"
+    REL_TARGET="/system/product/media/bootanimation.zip"
 fi
 
-# Зберігаємо знайдений системний шлях у конфіг
-echo "TARGET_FILE=\"$TARGET_FILE\"" > "$MODPATH/config.sh"
+# Зберігаємо ВІДНОСНИЙ шлях у конфіг (щоб працювало після перенесення з modules_update)
+echo "REL_TARGET=\"$REL_TARGET\"" > "$MODPATH/config.sh"
 
 # 2. Автовизначення шляху до внутрішньої пам'яті користувача
 USER_DIR=""
@@ -59,7 +59,6 @@ for storage in "/data/media/0" "/sdcard" "/storage/emulated/0"; do
     fi
 done
 
-# Якщо жоден не знайдено (рідкісний випадок), ставимо стандартний
 [ -z "$USER_DIR" ] && USER_DIR="/sdcard/b00tanimationLoader"
 
 mkdir -p "$USER_DIR"
@@ -81,3 +80,4 @@ ui_print "- User folder ready: sdcard/b00tanimationLoader/"
 ui_print "- Drop any valid bootanimation .zip there and reboot."
 
 set_perm_recursive "$MODPATH" 0 0 0755 0644
+set_perm "$MODPATH/post-fs-data.sh" 0 0 0755
