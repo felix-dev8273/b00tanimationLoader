@@ -4,3 +4,4 @@ version=v1.0
 versionCode=1
 author=felix-dev
 description=Automatically detects system bootanimation path and systemlessly loads your custom .zip animation from sdcard/b00tanimationLoader.
+updateJson=https://raw.githubusercontent.com/felix-dev8273/b00tanimationLoader/refs/heads/main/update.json
